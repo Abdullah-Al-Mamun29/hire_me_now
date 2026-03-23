@@ -1,201 +1,182 @@
 <?php include 'authorizeSeeker.php'; ?>
+<!DOCTYPE html>
 <html>
 
 <head>
-
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" href="img/jobsConnect.svg" type="image/x-icon">
+    <title>Jobs Applied | Job Seeker</title>
 
-    <title> Jobs Applied | Job Seeker</title>
-
-    <link href="css/simpleGridTemplate.css" rel="stylesheet" type="text/css">
-    <link href="css/bootstrap.css" rel="stylesheet" type="text/css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.10.19/css/dataTables.bootstrap.min.css">
     <link href="css/Animate.css" rel="stylesheet" type="text/css">
-
-    <link type="text/css" rel="css/bootstrap.min.css">
-    <script type="text/javascript" src="js/jquery.min.js"></script>
-    <script type="text/javascript" src="js/bootstrap.min.js"></script>
-    <script type="text/javascript" src="js/jquery-3.3.1.js"></script>
-    <script type="text/javascript" src="js/jquery.dataTables.min.js"></script>
-    <script type="text/javascript" src="js/dataTables.bootstrap.min.js"></script>
-    <link href="css/Animate.css" rel="stylesheet" type="text/css">
-    <link href="css/animate.min.css" rel="stylesheet" type="text/css">
-    <link href="https://cdn.datatables.net/1.10.19/css/dataTables.bootstrap.min.css" rel="stylesheet" type="text/css">
-    <link href="css/kodchasan.css" rel="stylesheet">
-
-    <!--FONTS-->
-    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@200&display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600&display=swap" rel="stylesheet">
 
     <style>
-        .tiltContain {
-            margin-top: 0%;
+        body {
+            font-family: 'Sora', sans-serif;
+            background: linear-gradient(135deg, #18303b 0%, #257059 100%);
+            min-height: 100vh;
+            color: #333;
         }
 
-        .btnTilt {
-            height: 75px;
-            background: rgba(225, 225, 225, 0.2);
-            color: white;
-            font-family: Comfortaa;
+        .main-wrapper {
+            margin-top: 100px;
+            margin-bottom: 50px;
+            padding: 20px;
         }
 
-        .textDarkShadow {
-            text-shadow: 0px 0px 3px #000, 3px 3px 5px #003333;
+        .stats-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
         }
 
-        .pc {
-            animation-name: pc;
-            animation-duration: 3s;
-            animation-iteration-count: infinite;
-            animation-timing-function: ease-in-out;
-            margin-left: 30px;
-            margin-top: 5px;
+        .stats-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 3px solid #e9c46a;
+            margin-right: 25px;
         }
 
-        @keyframes pc {
-            0% {
-                transform: translate(0, 0px);
-            }
+        .table-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
 
-            50% {
-                transform: translate(0, 15px);
-            }
+        .table thead th {
+            background-color: #18303B;
+            color: #e9c46a;
+            border: none;
+            padding: 15px !important;
+        }
 
-            100% {
-                transform: translate(0, -0px);
-            }
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-pending {
+            background: #ffe8cc;
+            color: #d9480f;
+        }
+
+        .status-accepted {
+            background: #d3f9d8;
+            color: #2b8a3e;
+        }
+
+        .status-rejected {
+            background: #fff5f5;
+            color: #c92a2a;
+        }
+
+        .dataTables_wrapper .dataTables_filter input {
+            border-radius: 20px;
+            padding: 8px 15px;
+            border: 1px solid #ddd;
         }
     </style>
+</head>
 
-<body onload="logoBeat()" style="font-family: 'Sora', sans-serif;">
-
+<body>
     <?php
     include 'navBar.php';
+    include 'connect.php';
+    $sid = $_SESSION["sid"];
 
+    $sql = "select * from seeker where id = '$sid';";
+    $result = $conn->query($sql);
+    $row = $result->fetch_assoc();
+    $name = $row["name"];
+    $email = $row["email"];
     ?>
-    <!-- Main Container -->
-    <div class="container-fluid" style="background-color: #FFDAB9;">
 
-        <?php
-        include 'connect.php';
+    <div class="container-fluid main-wrapper">
+        <div class="row">
+            <div class="col-md-10 col-md-offset-1">
 
-        $sql = "select * from seeker where id = '$sid' ;";
-
-
-
-        $result = $conn->query($sql);
-        if ($result->num_rows > 0) {
-            // output data of each row
-            if ($row = $result->fetch_assoc()) {
-                $name =  $row["name"];
-                $email =  $row["email"];
-            }
-        }
-        ?>
-
-
-        <div class="hero">
-
-
-            <div style="width: 100%; padding-left: 50px; padding-right: 50px; " class="row">
-
-                <div class="col">
-                    <div class="col-md-6" style="padding-top:50px;">
-                        <img src="img/1.jpg" class="img-circle pc" width="200" style="margin: 20%; box-shadow: 0px 0px 20px #1e1e1e;">
-                    </div>
-
-                    <div style="padding-left: 500px; padding-top: 150px;">
-                        <div>
-                            <h4>User Name</h4>
-                            <h2><?php echo $name; ?></h2>
-                        </div>
-                        <div style="padding-top: 30px;">
-                            <h4>Email</h4>
-                            <h2><?php echo $email; ?></h2>
-                        </div>
+                <div class="stats-card animated fadeInDown">
+                    <img src="img/1.jpg" class="stats-img">
+                    <div>
+                        <h2 style="margin: 0; color: #18303B; font-weight: 600;"><?php echo $name; ?></h2>
+                        <p style="margin: 5px 0 0; color: #666;"><?php echo $email; ?> | <strong>Applied Jobs Dashboard</strong></p>
                     </div>
                 </div>
 
-                <div style=" height: 100vh; margin-top:0%;" class="col-md-12">
-                    <div>
-                        <h3 style=" padding-bottom: 30px;">Jobs Applied by you:</h3>
-                    </div>
-                    <table class="table table-hover table-responsive table-striped" id='jobappliedTable'>
-                        <thead>
-                            <th>Post Id</th>
-                            <th>Company Name</th>
-                            <th>Job Title</th>
-                            <th>Date Applied</th>
-                            <th>Min Experiance</th>
-                            <th>Salary</th>
-                            <th>Job Description</th>
-                            <th>Status</th>
+                <div class="table-container animated fadeInUp">
+                    <h3 style="margin-top: 0; margin-bottom: 25px; font-weight: 600; color: #18303B;">Application History</h3>
 
+                    <table class="table table-hover" id='jobappliedTable'>
+                        <thead>
+                            <tr>
+                                <th>Post Id</th>
+                                <th>Company</th>
+                                <th>Job Title</th>
+                                <th>Date Applied</th>
+                                <th>Exp. Required</th>
+                                <th>Salary</th>
+                                <th>Status</th>
+                            </tr>
                         </thead>
                         <tbody>
-
                             <?php
-                            $sql = "select id,(select name from employer where id=post.eid)as ename,name,minexp,salary,`desc`,(select date from jobsapplied where pid=post.id and sid=$sid)as date,(select status from jobsapplied where pid=post.id and sid=$sid)as appstatus  from post where id in (select pid from jobsapplied where sid=$sid);";
+                            $sql = "select id, (select name from employer where id=post.eid) as ename, name, minexp, salary, `desc`, (select date from jobsapplied where pid=post.id and sid=$sid) as date, (select status from jobsapplied where pid=post.id and sid=$sid) as appstatus from post where id in (select pid from jobsapplied where sid=$sid);";
                             $appresult = $conn->query($sql);
-                            if ($appresult->num_rows > 0) {
-                                // output data of each row
+                            if ($appresult && $appresult->num_rows > 0) {
                                 while ($row = $appresult->fetch_assoc()) {
-                                    $ename = $row['ename'];
-                                    $id = $row['id'];
-                                    $title = $row['name'];
-                                    $date = $row['date'];
-                                    $minexp = $row['minexp'];
-                                    $salary = $row['salary'];
-                                    $desc = $row['desc'];
-                                    $status = $row['appstatus'];
-
+                                    $statusClass = 'status-pending';
+                                    if (strtolower($row['appstatus']) == 'accepted') $statusClass = 'status-accepted';
+                                    if (strtolower($row['appstatus']) == 'rejected') $statusClass = 'status-rejected';
                             ?>
                                     <tr>
-                                        <td><?php echo $id; ?></td>
-                                        <td><?php echo $ename; ?></td>
-                                        <td><?php echo $title; ?></td>
-                                        <td><?php echo $date; ?></td>
-                                        <td><?php echo $minexp; ?></td>
-                                        <td><?php echo $salary; ?></td>
-                                        <td><?php echo $desc; ?></td>
-                                        <td><?php echo $status; ?></td>
-
-
+                                        <td style="font-weight: 600;">#<?php echo $row['id']; ?></td>
+                                        <td><strong><?php echo $row['ename']; ?></strong></td>
+                                        <td><?php echo $row['name']; ?></td>
+                                        <td><?php echo date('M d, Y', strtotime($row['date'])); ?></td>
+                                        <td><?php echo $row['minexp']; ?> Yrs</td>
+                                        <td><?php echo $row['salary']; ?></td>
+                                        <td>
+                                            <span class="status-badge <?php echo $statusClass; ?>">
+                                                <?php echo $row['appstatus'] ? $row['appstatus'] : 'Pending'; ?>
+                                            </span>
+                                        </td>
                                     </tr>
                             <?php
                                 }
                             }
                             ?>
-
                         </tbody>
                     </table>
-
                 </div>
             </div>
-
-
-
-
-
-
         </div>
-
-
-
     </div>
 
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.19/js/dataTables.bootstrap.min.js"></script>
 
-
-
-    <!--first row -->
-
-    <script src="js/tilt.jquery.min.js"></script>
-    <script src="js/signinModal.js"></script>
     <script>
         $(document).ready(function() {
-            $('#jobappliedTable').DataTable();
+            $('#jobappliedTable').DataTable({
+                "pageLength": 10,
+                "ordering": true,
+                "info": true
+            });
         });
     </script>
 </body>
